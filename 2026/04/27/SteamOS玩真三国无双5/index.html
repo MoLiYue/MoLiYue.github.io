@@ -1,275 +1,676 @@
-<!DOCTYPE html><html lang="zh_CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>SteamOS玩真三国无双5 | MoLiYue's Blogs</title><meta name="author" content="Mo Lin"><meta name="copyright" content="Mo Lin"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#f5fffe"><meta name="description" content="steamos如何运行三国无双5 我先按 Steam Deck &#x2F; SteamOS 3 来说，重点是 Proton 兼容层、非 Steam 游戏添加、以及常见的启动黑屏&#x2F;手柄问题。 SteamOS 上跑《真·三国无双5》（PC 版一般叫 Dynasty Warriors 6）可以这样做： 方案一：Steam 里直接跑 Windows 版进入 桌面模式 打开 Steam 找到游戏">
-<meta property="og:type" content="article">
-<meta property="og:title" content="SteamOS玩真三国无双5">
-<meta property="og:url" content="https://moliyue.xyz/2026/04/27/SteamOS%E7%8E%A9%E7%9C%9F%E4%B8%89%E5%9B%BD%E6%97%A0%E5%8F%8C5/index.html">
-<meta property="og:site_name" content="MoLiYue&#39;s Blogs">
-<meta property="og:description" content="steamos如何运行三国无双5 我先按 Steam Deck &#x2F; SteamOS 3 来说，重点是 Proton 兼容层、非 Steam 游戏添加、以及常见的启动黑屏&#x2F;手柄问题。 SteamOS 上跑《真·三国无双5》（PC 版一般叫 Dynasty Warriors 6）可以这样做： 方案一：Steam 里直接跑 Windows 版进入 桌面模式 打开 Steam 找到游戏">
-<meta property="og:locale" content="zh_CN">
-<meta property="og:image" content="https://lychee.moliyue.xyz/uploads/original/a5/7d/7758cb8ed589b500997371324865.JPG">
-<meta property="article:published_time" content="2026-04-27T02:34:48.000Z">
-<meta property="article:modified_time" content="2026-06-02T06:41:47.000Z">
-<meta property="article:author" content="Mo Lin">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:image" content="https://lychee.moliyue.xyz/uploads/original/a5/7d/7758cb8ed589b500997371324865.JPG"><script type="application/ld+json">{
-  "@context": "https://schema.org",
-  "@type": "BlogPosting",
-  "headline": "SteamOS玩真三国无双5",
-  "url": "https://moliyue.xyz/2026/04/27/SteamOS%E7%8E%A9%E7%9C%9F%E4%B8%89%E5%9B%BD%E6%97%A0%E5%8F%8C5/",
-  "image": "https://lychee.moliyue.xyz/uploads/original/a5/7d/7758cb8ed589b500997371324865.JPG",
-  "datePublished": "2026-04-27T02:34:48.000Z",
-  "dateModified": "2026-06-02T06:41:47.000Z",
-  "author": [
-    {
-      "@type": "Person",
-      "name": "Mo Lin",
-      "url": "https://moliyue.xyz/"
-    }
-  ]
-}</script><link rel="shortcut icon" href="https://lychee.moliyue.xyz/uploads/original/9f/f1/97aa292b240128b73c0601dc52f6.png"><link rel="canonical" href="https://moliyue.xyz/2026/04/27/SteamOS%E7%8E%A9%E7%9C%9F%E4%B8%89%E5%9B%BD%E6%97%A0%E5%8F%8C5/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="stylesheet" href="/css/index.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free/css/all.min.css"><script>
-    (() => {
-      
-    const saveToLocal = {
-      set: (key, value, ttl) => {
-        if (!ttl) return
-        const expiry = Date.now() + ttl * 86400000
-        localStorage.setItem(key, JSON.stringify({ value, expiry }))
-      },
-      get: key => {
-        const itemStr = localStorage.getItem(key)
-        if (!itemStr) return undefined
-        const { value, expiry } = JSON.parse(itemStr)
-        if (Date.now() > expiry) {
-          localStorage.removeItem(key)
-          return undefined
-        }
-        return value
-      }
-    }
-
-    window.btf = {
-      saveToLocal,
-      getScript: (url, attr = {}) => new Promise((resolve, reject) => {
-        const script = document.createElement('script')
-        script.src = url
-        script.async = true
-        Object.entries(attr).forEach(([key, val]) => script.setAttribute(key, val))
-        script.onload = script.onreadystatechange = () => {
-          if (!script.readyState || /loaded|complete/.test(script.readyState)) resolve()
-        }
-        script.onerror = reject
-        document.head.appendChild(script)
-      }),
-      getCSS: (url, id) => new Promise((resolve, reject) => {
-        const link = document.createElement('link')
-        link.rel = 'stylesheet'
-        link.href = url
-        if (id) link.id = id
-        link.onload = link.onreadystatechange = () => {
-          if (!link.readyState || /loaded|complete/.test(link.readyState)) resolve()
-        }
-        link.onerror = reject
-        document.head.appendChild(link)
-      }),
-      addGlobalFn: (key, fn, name = false, parent = window) => {
-        if (!false && key.startsWith('pjax')) return
-        const globalFn = parent.globalFn || {}
-        globalFn[key] = globalFn[key] || {}
-        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
-        parent.globalFn = globalFn
-      }
-    }
-  
-      
-      const activateDarkMode = () => {
-        document.documentElement.setAttribute('data-theme', 'dark')
-        if (document.querySelector('meta[name="theme-color"]') !== null) {
-          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#1e1e2e')
-        }
-      }
-      const activateLightMode = () => {
-        document.documentElement.setAttribute('data-theme', 'light')
-        if (document.querySelector('meta[name="theme-color"]') !== null) {
-          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#f5fffe')
-        }
-      }
-
-      btf.activateDarkMode = activateDarkMode
-      btf.activateLightMode = activateLightMode
-
-      const theme = saveToLocal.get('theme')
-    
-          theme === 'dark' ? activateDarkMode() : theme === 'light' ? activateLightMode() : null
-        
-      
-      const asideStatus = saveToLocal.get('aside-status')
-      if (asideStatus !== undefined) {
-        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
-      }
-    
-      
-    const detectApple = () => {
-      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
-        document.documentElement.classList.add('apple')
-      }
-    }
-    detectApple()
-  
-    })()
-  </script><script>const GLOBAL_CONFIG = {
-  root: '/',
-  algolia: undefined,
-  localSearch: undefined,
-  translate: undefined,
-  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false,"highlightFullpage":false,"highlightMacStyle":false},
-  copy: {
-    success: 'Copy Successful',
-    error: 'Copy Failed',
-    noSupport: 'Browser Not Supported'
-  },
-  relativeDate: {
-    homepage: false,
-    post: false
-  },
-  runtime: '',
-  dateSuffix: {
-    just: 'Just now',
-    min: 'minutes ago',
-    hour: 'hours ago',
-    day: 'days ago',
-    month: 'months ago'
-  },
-  copyright: undefined,
-  lightbox: 'null',
-  Snackbar: undefined,
-  infinitegrid: {
-    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid/dist/infinitegrid.min.js',
-    buttonText: 'Load More'
-  },
-  isPhotoFigcaption: false,
-  islazyloadPlugin: false,
-  isAnchor: false,
-  percent: {
-    toc: true,
-    rightside: false,
-  },
-  autoDarkmode: false
-}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
-  title: 'SteamOS玩真三国无双5',
-  isHighlightShrink: false,
-  isToc: false,
-  pageType: 'post'
-}</script><link rel="stylesheet" href="/css/catppuccin.css"><meta name="generator" content="Hexo 6.3.0"></head><body><div id="web_bg" style="background-color: #f5fffe;"></div><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="https://lychee.moliyue.xyz/uploads/original/9f/f1/97aa292b240128b73c0601dc52f6.png" onerror="this.onerror=null;this.src='/img/friend_404_new.gif'" alt="avatar"/></div><div class="site-data text-center"><a href="/archives/"><div class="headline">Articles</div><div class="length-num">52</div></a><a href="/tags/"><div class="headline">Tags</div><div class="length-num">26</div></a><a href="/categories/"><div class="headline">Categories</div><div class="length-num">3</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> Home</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> Archives</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> Tags</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> Categories</span></a></div><div class="menus_item"><span class="site-page group"><i class="fa-fw fas fa-list"></i><span> List</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/music/"><i class="fa-fw fas fa-music"></i><span> Music</span></a></li><li><a class="site-page child" href="/movies/"><i class="fa-fw fas fa-video"></i><span> Movie</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/friends/"><i class="fa-fw fas fas fa-user-friends"></i><span> Friends</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> About</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg" id="page-header" style="background-image: url(https://lychee.moliyue.xyz/uploads/original/a5/7d/7758cb8ed589b500997371324865.JPG);--post-ink:rgb(241,242,235);--post-scrim:0,0,0;"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><img class="site-icon" src="https://lychee.moliyue.xyz/uploads/original/9f/f1/97aa292b240128b73c0601dc52f6.png" alt="Logo"><span class="site-name">MoLiYue's Blogs</span></a><a class="nav-page-title" href="/"><span class="site-name">SteamOS玩真三国无双5</span></a></span><div id="menus"><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> Home</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> Archives</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> Tags</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> Categories</span></a></div><div class="menus_item"><span class="site-page group"><i class="fa-fw fas fa-list"></i><span> List</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/music/"><i class="fa-fw fas fa-music"></i><span> Music</span></a></li><li><a class="site-page child" href="/movies/"><i class="fa-fw fas fa-video"></i><span> Movie</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/friends/"><i class="fa-fw fas fas fa-user-friends"></i><span> Friends</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> About</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="post-info"><h1 class="post-title">SteamOS玩真三国无双5</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">Created</span><time class="post-meta-date-created" datetime="2026-04-27T02:34:48.000Z" title="Created 2026-04-27 10:34:48">2026-04-27</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">Updated</span><time class="post-meta-date-updated" datetime="2026-06-02T06:41:47.000Z" title="Updated 2026-06-02 14:41:47">2026-06-02</time></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-wordcount"><i class="far fa-file-word fa-fw post-meta-icon"></i><span class="post-meta-label">Word Count:</span><span class="word-count">2k</span><span class="post-meta-separator">|</span><i class="far fa-clock fa-fw post-meta-icon"></i><span class="post-meta-label">Reading Time:</span><span>7mins</span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="container post-content" id="article-container"><p>steamos如何运行三国无双5</p>
-<p>我先按 Steam Deck &#x2F; SteamOS 3 来说，重点是 Proton 兼容层、非 Steam 游戏添加、以及常见的启动黑屏&#x2F;手柄问题。</p>
+<!DOCTYPE html><html dir="ltr" lang="zh" class="overflow-y-scroll motion-safe:scroll-smooth"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" href="https://lychee.moliyue.xyz/uploads/original/9f/f1/97aa292b240128b73c0601dc52f6.png"><link rel="canonical" href="https://moliyue.xyz/2026/04/27/SteamOS%E7%8E%A9%E7%9C%9F%E4%B8%89%E5%9B%BD%E6%97%A0%E5%8F%8C5/"><meta name="generator" content="Astro v7.4.12"><!-- Primary meta --><title>SteamOS玩真三国无双5 | MoLiYue&#39;s Blogs</title><meta name="title" content="SteamOS玩真三国无双5 | MoLiYue's Blogs"><meta name="description" content="steamos如何运行三国无双5 我先按 Steam Deck / SteamOS 3 来说，重点是 Proton 兼容层、非 Steam 游戏添加、以及常见的启动黑屏/手柄问…"><meta name="author" content="Mo Lin"><link rel="sitemap" href="/sitemap-index.xml"><!-- Open Graph --><meta property="og:type" content="article"><meta property="og:site_name" content="MoLiYue's Blogs"><meta property="og:title" content="SteamOS玩真三国无双5 | MoLiYue's Blogs"><meta property="og:description" content="steamos如何运行三国无双5 我先按 Steam Deck / SteamOS 3 来说，重点是 Proton 兼容层、非 Steam 游戏添加、以及常见的启动黑屏/手柄问…"><meta property="og:url" content="https://moliyue.xyz/2026/04/27/SteamOS%E7%8E%A9%E7%9C%9F%E4%B8%89%E5%9B%BD%E6%97%A0%E5%8F%8C5/"><meta property="og:image" content="https://lychee.moliyue.xyz/uploads/original/98/2c/cc48743460790ded5d9082428cae.JPG"><!-- Twitter / X --><meta property="twitter:card" content="summary_large_image"><meta property="twitter:url" content="https://moliyue.xyz/2026/04/27/SteamOS%E7%8E%A9%E7%9C%9F%E4%B8%89%E5%9B%BD%E6%97%A0%E5%8F%8C5/"><meta property="twitter:title" content="SteamOS玩真三国无双5 | MoLiYue's Blogs"><meta property="twitter:description" content="steamos如何运行三国无双5 我先按 Steam Deck / SteamOS 3 来说，重点是 Proton 兼容层、非 Steam 游戏添加、以及常见的启动黑屏/手柄问…"><meta property="twitter:image" content="https://lychee.moliyue.xyz/uploads/original/98/2c/cc48743460790ded5d9082428cae.JPG"><!-- RSS autodiscovery --><link rel="alternate" type="application/rss+xml" title="MoLiYue's Blogs" href="https://moliyue.xyz/rss.xml"><!-- Filled at runtime by theme.ts to match the current background colour --><meta name="theme-color" content=""><!-- Extra head content injected by child layouts (e.g. JSON-LD, article meta) --><meta property="article:published_time" content="2026-04-27T02:34:48.000Z"><meta property="article:modified_time" content="2026-06-02T06:41:47.000Z"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"SteamOS玩真三国无双5 | MoLiYue's Blogs","datePublished":"2026-04-27T02:34:48.000Z","dateModified":"2026-06-02T06:41:47.000Z","author":[{"@type":"Person","name":"Mo Lin","url":"https://github.com/MoLiYue"}]}</script><!--
+      Inline FOUC-prevention script: sets data-theme on <html> before
+      the browser paints. Runs synchronously, no defer/async.
+    --><script>
+      (function () {
+        const stored = localStorage.getItem("theme");
+        const prefersDark = window.matchMedia(
+          "(prefers-color-scheme: dark)"
+        ).matches;
+        const theme = stored ?? (prefersDark ? "dark" : "light");
+        const root = document.firstElementChild;
+        root?.setAttribute("data-theme", theme);
+        root?.classList.toggle("dark", theme === "dark");
+        // Expose value so theme.ts can skip re-detection.
+        window.__theme = { value: theme };
+      })();
+    </script><meta name="astro-view-transitions-enabled" content="true"><meta name="astro-view-transitions-fallback" content="animate"><script type="module" src="/_astro/ClientRouter.astro_astro_type_script_index_0_lang.CnDxeVtR.js"></script><link rel="stylesheet" href="/_astro/Footer.Ct6S8MJn.css"><style>@keyframes astroFadeInOut{0%{opacity:1}to{opacity:0}}@keyframes astroFadeIn{0%{opacity:0;mix-blend-mode:plus-lighter}to{opacity:1;mix-blend-mode:plus-lighter}}@keyframes astroFadeOut{0%{opacity:1;mix-blend-mode:plus-lighter}to{opacity:0;mix-blend-mode:plus-lighter}}@keyframes astroSlideFromRight{0%{transform:translate(100%)}}@keyframes astroSlideFromLeft{0%{transform:translate(-100%)}}@keyframes astroSlideToRight{to{transform:translate(100%)}}@keyframes astroSlideToLeft{to{transform:translate(-100%)}}@media (prefers-reduced-motion){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*),[data-astro-transition-scope]{animation:none!important}}
+</style><link rel="stylesheet" href="/_astro/index.rCarfRLr.css"></head><body class="bg-background font-app text-foreground selection:bg-accent selection:text-accent-foreground flex min-h-svh flex-col"><a id="skip-to-content" href="#main-content" class="bg-background text-accent absolute inset-s-16 -top-full z-50 px-3 py-2 backdrop-blur-lg transition-all focus:top-4">跳到正文</a><header class="app-layout flex flex-col items-center justify-between sm:flex-row"><div class="border-border bg-background relative flex w-full items-baseline justify-between border-b py-4 sm:items-center sm:py-6"><a href="/" class="absolute py-1 text-xl leading-8 font-semibold whitespace-nowrap sm:static sm:my-auto sm:text-2xl sm:leading-none"><span class="border-accent border-b-4">MoLiYue&#39;s Blogs</span></a><nav id="nav-menu" class="flex w-full flex-col items-center sm:ms-2 sm:flex-row sm:justify-end sm:space-x-4 sm:py-0"><button id="menu-btn" class="focus-outline self-end p-2 sm:hidden" aria-label="展开菜单" aria-expanded="false" aria-controls="menu-items" data-label-open="展开菜单" data-label-close="收起菜单"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="hidden" viewBox="0 0 24 24" id="close-icon"><path stroke="none" d="M0 0h24v24H0z" /><path d="M18 6 6 18M6 6l12 12" /></svg><svg width="24" height="24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="icon icon-tabler icons-tabler-outline icon-tabler-menu-deep" viewBox="0 0 24 24" id="menu-icon"><path stroke="none" d="M0 0h24v24H0z" /><path d="M4 6h16M7 12h13M10 18h10" /></svg></button><ul id="menu-items" class="[&amp;&gt;li&gt;a]:hover:text-accent mt-4 hidden w-44 grid-cols-2 place-content-center gap-2 sm:mt-0 sm:flex sm:w-auto sm:gap-x-5 sm:gap-y-0 sm:[&amp;&gt;li]:h-8 [&amp;&gt;li&gt;a]:block [&amp;&gt;li&gt;a]:px-4 [&amp;&gt;li&gt;a]:py-3 [&amp;&gt;li&gt;a]:text-center [&amp;&gt;li&gt;a]:font-medium sm:[&amp;&gt;li&gt;a]:px-2 sm:[&amp;&gt;li&gt;a]:py-1"><li class="col-span-2"><a href="/posts/">文章</a></li><li class="col-span-2"><a href="/tags/">标签</a></li><li class="col-span-2"><a href="/categories/">分类</a></li><li class="col-span-2"><a href="/friends/">友链</a></li><li class="col-span-2"><a href="/archives/" title="归档" aria-label="归档" class="group inline-flex items-center gap-1 hover:text-accent focus-outline flex size-full justify-center p-3 sm:relative sm:size-8 sm:p-0"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="hidden sm:absolute sm:top-1/2 sm:left-1/2 sm:block sm:size-6 sm:-translate-x-1/2 sm:-translate-y-1/2" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" /><path d="M3 6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2 2 2 0 0 1-2 2H5a2 2 0 0 1-2-2M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8M10 12h4" /></svg><span class="sm:sr-only">归档</span></a></li><li class="col-span-1 flex items-center justify-center"><a href="/search/" title="搜索" aria-label="搜索" class="group inline-flex items-center gap-1 hover:text-accent focus-outline relative size-8"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="absolute top-1/2 left-1/2 size-6 -translate-x-1/2 -translate-y-1/2" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" /><path d="M3 10a7 7 0 1 0 14 0 7 7 0 1 0-14 0M21 21l-6-6" /></svg><span class="sr-only">搜索</span></a></li><li class="col-span-1 flex items-center justify-center"><button id="theme-btn" class="focus-outline hover:[&amp;&gt;svg]:stroke-accent relative size-12 p-4 sm:size-8" title="切换主题" aria-label="auto" aria-live="polite"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="absolute top-[50%] left-[50%] translate-[-50%] scale-100 rotate-0 transition-all dark:scale-0 dark:-rotate-90" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" /><path d="M12 3h.393a7.5 7.5 0 0 0 7.92 12.446A9 9 0 1 1 12 2.992z" /></svg><svg width="24" height="24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="absolute top-[50%] left-[50%] translate-[-50%] scale-0 rotate-90 transition-all dark:scale-100 dark:rotate-0" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" /><path d="M14.828 14.828a4 4 0 1 0-5.656-5.656 4 4 0 0 0 5.656 5.656M6.343 17.657l-1.414 1.414M6.343 6.343 4.929 4.929M17.657 6.343l1.414-1.414M17.657 17.657l1.414 1.414M4 12H2M12 4V2M20 12h2M12 20v2" /></svg></button></li></ul></nav></div></header><script type="module">function e(){let e=document.querySelector(`#menu-btn`),t=document.querySelector(`#menu-items`),n=document.querySelector(`#menu-icon`),r=document.querySelector(`#close-icon`);if(!e||!t||!n||!r)return;let i=e.dataset.labelOpen??`Open menu`,a=e.dataset.labelClose??`Close menu`;e.addEventListener(`click`,()=>{let o=e.getAttribute(`aria-expanded`)===`true`;e.setAttribute(`aria-expanded`,o?`false`:`true`),e.setAttribute(`aria-label`,o?i:a),t.classList.toggle(`hidden`),t.classList.toggle(`grid`),n.classList.toggle(`hidden`),r.classList.toggle(`hidden`)})}function t(){let e=document.getElementById(`skip-to-content`);e&&e.addEventListener(`click`,e=>{if(e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey||e.button!==0)return;e.preventDefault();let t=document.getElementById(`main-content`);t&&(t.setAttribute(`tabindex`,`-1`),t.addEventListener(`blur`,()=>t.removeAttribute(`tabindex`),{once:!0}),t.focus(),t.scrollIntoView())})}e(),document.addEventListener(`astro:after-swap`,e),t(),document.addEventListener(`astro:after-swap`,t);</script><div class="app-layout flex items-center justify-start"><a id="back-button" href="/" class="group inline-flex items-center gap-1 hover:text-accent focus-outline hover:text-foreground/75 -ms-2 mt-8 mb-2"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="inline-block size-6 rtl:rotate-180" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" /><path d="m15 6-6 6 6 6" /></svg><span>返回</span></a></div><script type="module">function e(){let e=document.querySelector(`#back-button`),t=sessionStorage.getItem(`backUrl`);t&&e&&(e.href=t)}document.addEventListener(`astro:page-load`,e),e();</script><main id="main-content" class="app-layout" data-pagefind-body><h1 style="view-transition-name:p-2026-04-27-steam-o-su0073a9u00771fu004e09u0056fdu0065e0u0053cc-5" class="border-accent inline-block border-s-4 ps-3 text-2xl font-bold sm:text-3xl">SteamOS玩真三国无双5</h1><div class="my-2 flex flex-wrap items-center gap-2"><div class="text-muted-foreground flex items-center gap-x-2"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="inline-block size-6 min-w-5.5 scale-90" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" /><path d="M4 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zM16 3v4M8 3v4M4 11h16M7 14h.013M10.01 14h.005M13.01 14h.005M16.015 14h.005M13.015 17h.005M7.01 17h.005M10.01 17h.005" /></svg><time class="text-sm" datetime="2026-04-27T02:34:48.000Z">2026-04-27</time></div><div class="text-muted-foreground flex items-center gap-x-2"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="inline-block size-6 min-w-5.5 scale-90" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" /><path d="M4 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zM16 3v4M8 3v4M4 11h16M7 14h.013M10.01 14h.005M13.01 14h.005M16.015 14h.005M13.015 17h.005M7.01 17h.005M10.01 17h.005" /></svg><span class="text-sm">更新于:</span><time class="text-sm" datetime="2026-06-02T06:41:47.000Z">2026-06-02</time></div><span aria-hidden="true" class="text-muted-foreground max-sm:hidden hidden">|</span></div><div class="post-body mt-8"><script type="module">var e;function t(){e?.(),e=void 0;let t=Array.from(document.querySelectorAll(`[data-toc-nav] a[href^='#']`));if(!t.length)return;let n=[...new Set(t.map(e=>decodeURIComponent(e.hash.slice(1))))].map(e=>document.getElementById(e)).filter(e=>e!==null),r=null,i=0;function a(){i=0;let e=document.documentElement,a=e.scrollTop+innerHeight>=e.scrollHeight-2,o=null;for(let e of n){if(e.getBoundingClientRect().top>96)break;o=e}a&&(o=n[n.length-1]??o);let s=o?.id??null;if(s!==r){r=s;for(let e of t){let t=decodeURIComponent(e.hash.slice(1))===s;t?e.setAttribute(`aria-current`,`true`):e.removeAttribute(`aria-current`);let n=e.closest(`:is(.toc-side, .toc-popover) nav > ol`);if(t&&n&&n.scrollHeight>n.clientHeight){let t=e.offsetTop-n.clientHeight/2,r=matchMedia(`(prefers-reduced-motion: reduce)`).matches;n.scrollTo({top:t,behavior:r?`auto`:`smooth`})}}}}let o=()=>{i||=requestAnimationFrame(a)},s=document.querySelector(`.toc-side [data-back-to-top]`),c=()=>scrollTo(0,0);s?.addEventListener(`click`,c),addEventListener(`scroll`,o,{passive:!0}),addEventListener(`resize`,o),a(),e=()=>{s?.removeEventListener(`click`,c),removeEventListener(`scroll`,o),removeEventListener(`resize`,o),cancelAnimationFrame(i)}}document.addEventListener(`astro:page-load`,t),document.addEventListener(`astro:before-swap`,()=>e?.());</script><article id="article" class="w-full app-prose max-w-app prose-pre:bg-(--shiki-light-bg) dark:prose-pre:bg-(--shiki-dark-bg)"><p>steamos如何运行三国无双5</p>
+<p>我先按 Steam Deck / SteamOS 3 来说，重点是 Proton 兼容层、非 Steam 游戏添加、以及常见的启动黑屏/手柄问题。</p>
 <p>SteamOS 上跑《真·三国无双5》（PC 版一般叫 Dynasty Warriors 6）可以这样做：</p>
-<p>方案一：Steam 里直接跑 Windows 版<br>进入 桌面模式</p>
+<p>方案一：Steam 里直接跑 Windows 版
+进入 桌面模式</p>
 <p>打开 Steam</p>
-<p>找到游戏，右键 Properties &#x2F; 属性</p>
-<p>进入 Compatibility &#x2F; 兼容性</p>
+<p>找到游戏，右键 Properties / 属性</p>
+<p>进入 Compatibility / 兼容性</p>
 <p>勾选：</p>
-<p>Force the use of a specific Steam Play compatibility tool<br>先试这些 Proton 版本：</p>
-<p>Proton Experimental<br>Proton 9.x &#x2F; 10.x<br>GE-Proton<br>《真三国无双5 &#x2F; Dynasty Warriors 6》比较老，社区反馈在 Proton 下可能会遇到 动画无法播放、进战场崩溃、手柄识别异常 等问题。</p>
-<p>方案二：安装 GE-Proton，兼容性通常更好<br>在 Steam Deck &#x2F; SteamOS 上推荐装 ProtonUp-Qt：</p>
+<p>Force the use of a specific Steam Play compatibility tool
+先试这些 Proton 版本：</p>
+<p>Proton Experimental
+Proton 9.x / 10.x
+GE-Proton
+《真三国无双5 / Dynasty Warriors 6》比较老，社区反馈在 Proton 下可能会遇到 动画无法播放、进战场崩溃、手柄识别异常 等问题。</p>
+<p>方案二：安装 GE-Proton，兼容性通常更好
+在 Steam Deck / SteamOS 上推荐装 ProtonUp-Qt：</p>
 <p>切到桌面模式</p>
 <p>打开 Discover</p>
 <p>搜索并安装：</p>
-<p>ProtonUp-Qt<br>打开 ProtonUp-Qt</p>
+<p>ProtonUp-Qt
+打开 ProtonUp-Qt</p>
 <p>选择 Steam</p>
 <p>安装最新版 GE-Proton</p>
 <p>回到 Steam 的游戏属性里，把兼容层切成：</p>
-<p>GE-Proton<br>无双系列在 Linux&#x2F;Steam Deck 上经常需要特定 Proton&#x2F;GE-Proton 版本，社区也有专门整理无双系列 Proton 兼容情况的指南。</p>
-<p>方案三：如果是非 Steam 版 &#x2F; 光盘版 &#x2F; 学习版<br>可以这样加进 Steam：</p>
+<p>GE-Proton
+无双系列在 Linux/Steam Deck 上经常需要特定 Proton/GE-Proton 版本，社区也有专门整理无双系列 Proton 兼容情况的指南。</p>
+<p>方案三：如果是非 Steam 版 / 光盘版 / 学习版
+可以这样加进 Steam：</p>
 <p>桌面模式打开 Steam</p>
 <p>左下角 Add a Game</p>
 <p>选择：</p>
-<p>Add a Non-Steam Game<br>选择 Launcher.exe 或 DW6.exe</p>
+<p>Add a Non-Steam Game
+选择 Launcher.exe 或 DW6.exe</p>
 <p>添加后，右键这个非 Steam 游戏</p>
-<p>属性 → 兼容性 → 强制使用 Proton &#x2F; GE-Proton</p>
+<p>属性 → 兼容性 → 强制使用 Proton / GE-Proton</p>
 <p>如果启动器打不开，可以直接把目标改成游戏本体 exe，例如：</p>
-<p>DW6.exe<br>常见问题处理</p>
+<p>DW6.exe
+常见问题处理</p>
 <ol>
-<li>启动黑屏 &#x2F; 没反应<br>先换 Proton 版本：</li>
+<li>启动黑屏 / 没反应
+先换 Proton 版本：</li>
 </ol>
-<p>GE-Proton 最新版<br>Proton Experimental<br>Proton 8.0-5<br>Proton 7.0-6<br>老游戏不一定是最新版 Proton 最好。</p>
+<p>GE-Proton 最新版
+Proton Experimental
+Proton 8.0-5
+Proton 7.0-6
+老游戏不一定是最新版 Proton 最好。</p>
 <ol start="2">
-<li>过场动画不播放<br>这是老 Koei &#x2F; 无双 PC 版常见问题，通常和视频解码有关。</li>
+<li>过场动画不播放
+这是老 Koei / 无双 PC 版常见问题，通常和视频解码有关。</li>
 </ol>
 <p>可以优先试：</p>
-<p>GE-Proton<br>如果还是不行，可以接受“跳过动画但游戏能玩”，或者后面再用 protontricks&#x2F;winetricks 补 codec。</p>
+<p>GE-Proton
+如果还是不行，可以接受“跳过动画但游戏能玩”，或者后面再用 protontricks/winetricks 补 codec。</p>
 <ol start="3">
-<li>手柄不能用<br>在 Steam 里打开：</li>
+<li>手柄不能用
+在 Steam 里打开：</li>
 </ol>
-<p>Properties → Controller<br>然后设置为：</p>
-<p>Enable Steam Input<br>如果按键错乱，可以套一个 Xbox 手柄布局。老游戏很多只认 XInput，Steam Input 通常能解决。</p>
+<p>Properties → Controller
+然后设置为：</p>
+<p>Enable Steam Input
+如果按键错乱，可以套一个 Xbox 手柄布局。老游戏很多只认 XInput，Steam Input 通常能解决。</p>
 <ol start="4">
-<li>进战场崩溃 &#x2F; 画质拉高崩溃<br>先把设置调低：</li>
+<li>进战场崩溃 / 画质拉高崩溃
+先把设置调低：</li>
 </ol>
-<p>分辨率：1280x720 或 1280x800<br>阴影：低<br>抗锯齿：关<br>特效：中&#x2F;低<br>窗口模式：开<br>如果能进游戏，再一点点往上调。</p>
+<p>分辨率：1280x720 或 1280x800
+阴影：低
+抗锯齿：关
+特效：中/低
+窗口模式：开
+如果能进游戏，再一点点往上调。</p>
 <p>我建议你的尝试顺序</p>
 <ol>
 <li>安装 GE-Proton</li>
 <li>Steam 属性里强制使用 GE-Proton</li>
 <li>开启 Steam Input</li>
 <li>游戏设置先用 1280x800 + 低画质</li>
-<li>如果黑屏，换 Proton Experimental &#x2F; Proton 8.0-5<br>如果你是 Steam Deck，建议先从 GE-Proton + Steam Input 开始。<br>如果你的是非 Steam 版，我可以直接给你一份适合 SteamOS 的添加方式和启动参数。</li>
+<li>如果黑屏，换 Proton Experimental / Proton 8.0-5
+如果你是 Steam Deck，建议先从 GE-Proton + Steam Input 开始。
+如果你的是非 Steam 版，我可以直接给你一份适合 SteamOS 的添加方式和启动参数。</li>
 </ol>
-<p>它的英文名是 Dynasty Warriors 6，日文&#x2F;中文名是 真・三國無双5 &#x2F; 真·三国无双5。最早是 PS3&#x2F;Xbox 360 版，后来也出了 Microsoft Windows &#x2F; PC 版。资料显示 PC 版在 2008 年推出，巴哈姆特当时也报道过 PC 版上市和硬件需求信息。</p>
+<p>它的英文名是 Dynasty Warriors 6，日文/中文名是 真・三國無双5 / 真·三国无双5。最早是 PS3/Xbox 360 版，后来也出了 Microsoft Windows / PC 版。资料显示 PC 版在 2008 年推出，巴哈姆特当时也报道过 PC 版上市和硬件需求信息。</p>
 <p>不过要注意几点：</p>
-<p>PC 版不是 Steam 上常见的在售游戏<br>现在 Steam 上比较容易买到的是后面的无双作品，比如《真三国无双7 猛将传》《真三国无双8》《真三国无双 起源》等。《真三国无双5 &#x2F; Dynasty Warriors 6》PC 版现在正版数字购买渠道比较难找。</p>
-<p>PC 版和《真三国无双5 Special》不是一回事<br>《真三国无双5 Special》主要是 PS2&#x2F;PSP 版本，增加了一些角色无双模式和内容；PC 版一般是基于原版《真三国无双5》，不一定包含 Special 的新增内容。</p>
-<p>SteamOS 上要跑的是 Windows PC 版<br>也就是把 DW6.exe &#x2F; 启动器作为非 Steam 游戏添加，然后用 Proton 或 GE-Proton 跑。</p>
+<p>PC 版不是 Steam 上常见的在售游戏
+现在 Steam 上比较容易买到的是后面的无双作品，比如《真三国无双7 猛将传》《真三国无双8》《真三国无双 起源》等。《真三国无双5 / Dynasty Warriors 6》PC 版现在正版数字购买渠道比较难找。</p>
+<p>PC 版和《真三国无双5 Special》不是一回事
+《真三国无双5 Special》主要是 PS2/PSP 版本，增加了一些角色无双模式和内容；PC 版一般是基于原版《真三国无双5》，不一定包含 Special 的新增内容。</p>
+<p>SteamOS 上要跑的是 Windows PC 版
+也就是把 DW6.exe / 启动器作为非 Steam 游戏添加，然后用 Proton 或 GE-Proton 跑。</p>
 <p>所以结论是：有 PC 版，但现在不太好正规购买；SteamOS 上如果你手里已有 Windows PC 版安装文件，是可以尝试用 Proton 跑的。</p>
 <p>要用什么版本的proton？</p>
 <p>建议优先试这个顺序：</p>
-<p>GE-Proton 最新版<br>↓ 不行再试<br>Proton Experimental<br>↓ 不行再试<br>Proton 8.0-5<br>↓ 还不行再试<br>Proton 7.0-6<br>对《真·三国无双5 &#x2F; Dynasty Warriors 6》这种老 Windows PC 游戏，我更建议从 GE-Proton 开始。原因是它对老游戏的视频解码、兼容补丁通常比官方 Proton 更友好。有人反馈 DW6 在 Proton 下能进游戏，但会遇到 过场动画缺失、高画质进关卡崩溃 这类问题。</p>
+<p>GE-Proton 最新版
+↓ 不行再试
+Proton Experimental
+↓ 不行再试
+Proton 8.0-5
+↓ 还不行再试
+Proton 7.0-6
+对《真·三国无双5 / Dynasty Warriors 6》这种老 Windows PC 游戏，我更建议从 GE-Proton 开始。原因是它对老游戏的视频解码、兼容补丁通常比官方 Proton 更友好。有人反馈 DW6 在 Proton 下能进游戏，但会遇到 过场动画缺失、高画质进关卡崩溃 这类问题。</p>
 <p>我的推荐配置是：</p>
-<p>兼容层：GE-Proton 最新版<br>分辨率：1280x800 或 1280x720<br>窗口模式：开<br>阴影：低<br>抗锯齿：关<br>Steam Input：开启<br>如果你只是想先确认能不能跑，启动参数可以先加：</p>
-<p>PROTON_LOG&#x3D;1 %command%<br>这样失败时会在 home 目录生成类似：</p>
-<p>steam-xxxx.log<br>如果 GE-Proton 最新版黑屏，不要一直卡在最新版，老无双有时反而旧 Proton 更稳。可以试 Proton 8.0-5，因为类似的老无双 PC 版在最新版 Proton 下也有黑屏案例，而 Proton 8.0-5 反而能跑。</p>
+<p>兼容层：GE-Proton 最新版
+分辨率：1280x800 或 1280x720
+窗口模式：开
+阴影：低
+抗锯齿：关
+Steam Input：开启
+如果你只是想先确认能不能跑，启动参数可以先加：</p>
+<p>PROTON_LOG=1 %command%
+这样失败时会在 home 目录生成类似：</p>
+<p>steam-xxxx.log
+如果 GE-Proton 最新版黑屏，不要一直卡在最新版，老无双有时反而旧 Proton 更稳。可以试 Proton 8.0-5，因为类似的老无双 PC 版在最新版 Proton 下也有黑屏案例，而 Proton 8.0-5 反而能跑。</p>
 <p>结论：先用 GE-Proton 最新版；不行就 Proton 8.0-5；再不行 Proton 7.0-6。</p>
 <p>存档在哪里，怎么导入？</p>
-<p>《真·三国无双5 &#x2F; Dynasty Warriors 6》PC 版在 SteamOS &#x2F; Proton 下，存档一般在 Proton prefix 里的 Windows 文档目录。</p>
+<p>《真·三国无双5 / Dynasty Warriors 6》PC 版在 SteamOS / Proton 下，存档一般在 Proton prefix 里的 Windows 文档目录。</p>
 <ol>
-<li>如果是作为“非 Steam 游戏”添加的<br>先找到它的 Proton 目录：</li>
+<li>如果是作为“非 Steam 游戏”添加的
+先找到它的 Proton 目录：</li>
 </ol>
-<p>ls ~&#x2F;.local&#x2F;share&#x2F;Steam&#x2F;steamapps&#x2F;compatdata&#x2F;<br>非 Steam 游戏会生成一个随机数字 ID，比如：</p>
-<p>~&#x2F;.local&#x2F;share&#x2F;Steam&#x2F;steamapps&#x2F;compatdata&#x2F;1234567890&#x2F;<br>存档大概率在这里：</p>
-<p>~&#x2F;.local&#x2F;share&#x2F;Steam&#x2F;steamapps&#x2F;compatdata&#x2F;&lt;游戏ID&gt;&#x2F;pfx&#x2F;drive_c&#x2F;users&#x2F;steamuser&#x2F;Documents&#x2F;Koei&#x2F;Dynasty Warriors 6&#x2F;<br>或者中文&#x2F;日文版本可能是：</p>
-<p>~&#x2F;.local&#x2F;share&#x2F;Steam&#x2F;steamapps&#x2F;compatdata&#x2F;&lt;游戏ID&gt;&#x2F;pfx&#x2F;drive_c&#x2F;users&#x2F;steamuser&#x2F;Documents&#x2F;KOEI&#x2F;<br>你可以直接搜索：</p>
-<p>find ~&#x2F;.local&#x2F;share&#x2F;Steam&#x2F;steamapps&#x2F;compatdata -iname “<em>Dynasty</em>“ -o -iname “<em>KOEI</em>“ -o -iname “<em>Musou</em>“<br>如果想找存档文件：</p>
-<p>find ~&#x2F;.local&#x2F;share&#x2F;Steam&#x2F;steamapps&#x2F;compatdata -type f | grep -Ei “koei|dynasty|warriors|musou|save”<br>2. 如果你用的是 Lutris &#x2F; Heroic &#x2F; Bottles<br>位置会不一样，但结构类似，都是 Wine prefix 里面的：</p>
-<p><prefix>&#x2F;drive_c&#x2F;users&#x2F;&lt;用户名&gt;&#x2F;Documents&#x2F;Koei&#x2F;<br>例如 Bottles 可能是：</p>
-<p>~&#x2F;.var&#x2F;app&#x2F;com.usebottles.bottles&#x2F;data&#x2F;bottles&#x2F;bottles&#x2F;&lt;瓶子名&gt;&#x2F;drive_c&#x2F;users&#x2F;steamuser&#x2F;Documents&#x2F;Koei&#x2F;<br>Lutris 可能是：</p>
-<p>~&#x2F;Games&#x2F;&lt;游戏名&gt;&#x2F;drive_c&#x2F;users&#x2F;&lt;用户名&gt;&#x2F;Documents&#x2F;Koei&#x2F;<br>3. Windows 存档怎么导入到 SteamOS<br>Windows 上一般在：</p>
-<p>C:\Users&lt;你的用户名&gt;\Documents\Koei\Dynasty Warriors 6<br>或者：</p>
-<p>我的文档\Koei\Dynasty Warriors 6<br>把整个目录复制到 SteamOS 对应位置：</p>
-<p>~&#x2F;.local&#x2F;share&#x2F;Steam&#x2F;steamapps&#x2F;compatdata&#x2F;&lt;游戏ID&gt;&#x2F;pfx&#x2F;drive_c&#x2F;users&#x2F;steamuser&#x2F;Documents&#x2F;Koei&#x2F;<br>最终类似这样：</p>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">Documents/</span><br><span class="line">└── Koei/</span><br><span class="line">    └── Dynasty Warriors 6/</span><br><span class="line">        └── 存档文件</span><br></pre></td></tr></table></figure>
-
+<p>ls ~/.local/share/Steam/steamapps/compatdata/
+非 Steam 游戏会生成一个随机数字 ID，比如：</p>
+<p>~/.local/share/Steam/steamapps/compatdata/1234567890/
+存档大概率在这里：</p>
+<p>~/.local/share/Steam/steamapps/compatdata/&#x3C;游戏ID>/pfx/drive_c/users/steamuser/Documents/Koei/Dynasty Warriors 6/
+或者中文/日文版本可能是：</p>
+<p>~/.local/share/Steam/steamapps/compatdata/&#x3C;游戏ID>/pfx/drive_c/users/steamuser/Documents/KOEI/
+你可以直接搜索：</p>
+<p>find ~/.local/share/Steam/steamapps/compatdata -iname “<em>Dynasty</em>” -o -iname “<em>KOEI</em>” -o -iname “<em>Musou</em>”
+如果想找存档文件：</p>
+<p>find ~/.local/share/Steam/steamapps/compatdata -type f | grep -Ei “koei|dynasty|warriors|musou|save”
+2. 如果你用的是 Lutris / Heroic / Bottles
+位置会不一样，但结构类似，都是 Wine prefix 里面的：</p>
+<p><prefix>/drive_c/users/&#x3C;用户名>/Documents/Koei/
+例如 Bottles 可能是：</prefix></p>
+<p>~/.var/app/com.usebottles.bottles/data/bottles/bottles/&#x3C;瓶子名>/drive_c/users/steamuser/Documents/Koei/
+Lutris 可能是：</p>
+<p>~/Games/&#x3C;游戏名>/drive_c/users/&#x3C;用户名>/Documents/Koei/
+3. Windows 存档怎么导入到 SteamOS
+Windows 上一般在：</p>
+<p>C:\Users&#x3C;你的用户名>\Documents\Koei\Dynasty Warriors 6<br>
+或者：</p>
+<p>我的文档\Koei\Dynasty Warriors 6<br>
+把整个目录复制到 SteamOS 对应位置：</p>
+<p>~/.local/share/Steam/steamapps/compatdata/&#x3C;游戏ID>/pfx/drive_c/users/steamuser/Documents/Koei/
+最终类似这样：</p>
+<pre class="astro-code astro-code-themes min-light night-owl" style="--shiki-light:#24292eff;--shiki-dark:#d6deeb;--shiki-light-bg:#ffffff;--shiki-dark-bg:#011627; overflow-x: auto;--file-name-offset: -0.75rem;" tabindex="0" data-language="bash"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#82AAFF;--shiki-dark-font-style:italic">Documents/</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#82AAFF;--shiki-dark-font-style:italic">└──</span><span style="--shiki-light:#2B5581;--shiki-dark:#ECC48D"> Koei/</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#82AAFF;--shiki-dark-font-style:italic">    └──</span><span style="--shiki-light:#2B5581;--shiki-dark:#ECC48D"> Dynasty</span><span style="--shiki-light:#2B5581;--shiki-dark:#ECC48D"> Warriors</span><span style="--shiki-light:#2B5581;--shiki-dark:#ECC48D"> 6/</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#82AAFF;--shiki-dark-font-style:italic">        └──</span><span style="--shiki-light:#2B5581;--shiki-dark:#ECC48D"> 存档文件</span></span></code></pre>
 <p>建议直接复制整个 Koei 文件夹，最省事：</p>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">cp</span> -r /path/to/Koei ~/.local/share/Steam/steamapps/compatdata/&lt;游戏ID&gt;/pfx/drive_c/users/steamuser/Documents/</span><br></pre></td></tr></table></figure>
-
+<pre class="astro-code astro-code-themes min-light night-owl" style="--shiki-light:#24292eff;--shiki-dark:#d6deeb;--shiki-light-bg:#ffffff;--shiki-dark-bg:#011627; overflow-x: auto;--file-name-offset: -0.75rem;" tabindex="0" data-language="bash"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#82AAFF;--shiki-dark-font-style:italic">cp</span><span style="--shiki-light:#2B5581;--shiki-dark:#82AAFF"> -r</span><span style="--shiki-light:#2B5581;--shiki-dark:#ECC48D"> /path/to/Koei</span><span style="--shiki-light:#2B5581;--shiki-dark:#ECC48D"> ~/.local/share/Steam/steamapps/compatdata/</span><span style="--shiki-light:#D32F2F;--shiki-dark:#7FDBCA">&#x3C;</span><span style="--shiki-light:#2B5581;--shiki-dark:#ECC48D">游戏I</span><span style="--shiki-light:#24292EFF;--shiki-dark:#D6DEEB">D</span><span style="--shiki-light:#D32F2F;--shiki-dark:#7FDBCA">></span><span style="--shiki-light:#2B5581;--shiki-dark:#ECC48D">/pfx/drive_c/users/steamuser/Documents/</span></span></code></pre>
 <ol start="4">
-<li>不知道哪个 &lt;游戏ID&gt; 是真三国无双5？<br>可以按最近修改时间看：</li>
+<li>不知道哪个 &#x3C;游戏ID> 是真三国无双5？
+可以按最近修改时间看：</li>
 </ol>
-<p>ls -lt ~&#x2F;.local&#x2F;share&#x2F;Steam&#x2F;steamapps&#x2F;compatdata&#x2F;<br>你刚运行过游戏的话，最上面几个通常就是。</p>
+<p>ls -lt ~/.local/share/Steam/steamapps/compatdata/
+你刚运行过游戏的话，最上面几个通常就是。</p>
 <p>也可以启动一次游戏后，再执行：</p>
-<p>find ~&#x2F;.local&#x2F;share&#x2F;Steam&#x2F;steamapps&#x2F;compatdata -mmin -30 -type d | grep -Ei “Koei|Documents|Dynasty”</p>
+<p>find ~/.local/share/Steam/steamapps/compatdata -mmin -30 -type d | grep -Ei “Koei|Documents|Dynasty”</p>
 <ol start="5">
-<li><p>导入后没识别怎么办？<br>先检查这几个点：</p>
+<li>
+<p>导入后没识别怎么办？
+先检查这几个点：</p>
 </li>
-<li><p>存档目录层级有没有多套一层</p>
+<li>
+<p>存档目录层级有没有多套一层</p>
 </li>
-<li><p>游戏版本&#x2F;语言是否一致</p>
+<li>
+<p>游戏版本/语言是否一致</p>
 </li>
-<li><p>是否把存档放到了错误的 Proton prefix</p>
+<li>
+<p>是否把存档放到了错误的 Proton prefix</p>
 </li>
-<li><p>游戏是否已经先运行过一次，生成过自己的目录<br>比较推荐的做法是：</p>
+<li>
+<p>游戏是否已经先运行过一次，生成过自己的目录
+比较推荐的做法是：</p>
 </li>
 </ol>
-<p>先在 SteamOS 上运行一次游戏 → 进设置或开始游戏 → 让它生成存档目录 → 退出游戏 → 用 Windows 存档覆盖对应目录<br>如果你找不到具体 ID，可以把这条命令输出贴出来：</p>
-<p>find ~&#x2F;.local&#x2F;share&#x2F;Steam&#x2F;steamapps&#x2F;compatdata -maxdepth 6 -type d | grep -Ei “Koei|Dynasty|Documents”</p>
-</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>Author: </span><span class="post-copyright-info"><a href="https://moliyue.xyz">Mo Lin</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>Link: </span><span class="post-copyright-info"><a href="https://moliyue.xyz/2026/04/27/SteamOS%E7%8E%A9%E7%9C%9F%E4%B8%89%E5%9B%BD%E6%97%A0%E5%8F%8C5/">https://moliyue.xyz/2026/04/27/SteamOS%E7%8E%A9%E7%9C%9F%E4%B8%89%E5%9B%BD%E6%97%A0%E5%8F%8C5/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>Copyright Notice: </span><span class="post-copyright-info">All articles on this blog are licensed under <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> unless otherwise stated.</span></div></div><div class="tag_share"><div class="post-share"><div class="social-share" data-image="https://lychee.moliyue.xyz/uploads/original/a5/7d/7758cb8ed589b500997371324865.JPG" data-sites="facebook,twitter,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc/sharejs/dist/js/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"><a class="pagination-related" href="/2026/02/09/Openwrt%E5%92%8CWoL%E9%82%A3%E4%BA%9B%E4%BA%8B/" title="Openwrt和WoL那些事"><img class="cover" src="https://lychee.moliyue.xyz/uploads/original/a5/7d/7758cb8ed589b500997371324865.JPG" onerror="onerror=null;src='/img/404.jpg'" alt="cover of previous post"><div class="info"><div class="info-1"><div class="info-item-1">Previous</div><div class="info-item-2">Openwrt和WoL那些事</div></div><div class="info-2"><div class="info-item-1">背景我想在不在家时只携带macbook，同时还可以访问高性能windows主机（做做VRC改模什么的）。所以研究了一下网络唤醒。 主机端操作一下内容由ChatGPT提供，经过我评审认为可信。 华硕 B850 主板的网络唤醒（Wake on LAN &#x2F; WOL）一般要 BIOS + Windows 两边都开，不然经常会出现“关机后网卡灯灭，唤不醒”的情况。 下面给你一套比较稳的配置方法（适用于大部分 ASUS B850 + Realtek&#x2F;Intel 2.5G 网卡）。 BIOS 里开启 WOL（最关键）开机按 Del 进 BIOS：（1）Advanced Mode按 F7 进入高级模式。（2）打开 PCI-E 唤醒路径一般是：Advanced → APM Configuration找到这些选项：Power On By PCI-E &#x2F; PCI Device设置为：✅ Enabled有的 BIOS 叫：Power On By PCI-EWake on LANPCI-E Device Power On本质都一样。（3）关闭...</div></div></div></a><a class="pagination-related" href="/2026/04/29/ECMP%E8%B7%AF%E7%94%B1/" title="ECMP路由"><img class="cover" src="https://lychee.moliyue.xyz/uploads/original/a5/7d/7758cb8ed589b500997371324865.JPG" onerror="onerror=null;src='/img/404.jpg'" alt="cover of next post"><div class="info text-right"><div class="info-1"><div class="info-item-1">Next</div><div class="info-item-2">ECMP路由</div></div><div class="info-2"><div class="info-item-1">ECMP 路由是什么ECMP 路由全称是 Equal-Cost Multi-Path Routing，中文一般叫等价多路径路由。 它的意思是：到同一个目的网段，如果有多条”代价相同”的路径，路由器&#x2F;交换机可以同时使用这些路径转发流量，而不是只选一条。 举个简单例子： 123        ┌── Router B ──┐Host ── Router A                Router D ── 10.0.0.0/24        └── Router C ──┘  Router A 去 10.0.0.0/24 有两条路径：  A -&gt; B -&gt; D A -&gt; C -&gt; D  如果这两条路径的 metric 一样（比如 OSPF cost 一样、BGP local-pref&#x2F;AS path&#x2F;MED 等比较后也等价），那么 Router A 可以安装两条下一跳： 1210.0.0.0/24 via Router B10.0.0.0/24 via Router C  这就是 ECMP。 ECMP 的作用1....</div></div></div></a></nav></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="https://lychee.moliyue.xyz/uploads/original/9f/f1/97aa292b240128b73c0601dc52f6.png" onerror="this.onerror=null;this.src='/img/friend_404_new.gif'" alt="avatar"/></div><div class="author-info-name">Mo Lin</div><div class="author-info-description"></div><div class="site-data"><a href="/archives/"><div class="headline">Articles</div><div class="length-num">52</div></a><a href="/tags/"><div class="headline">Tags</div><div class="length-num">26</div></a><a href="/categories/"><div class="headline">Categories</div><div class="length-num">3</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/MoLiYue"><i class="fab fa-github"></i><span>Follow Me</span></a><div class="card-info-social-icons"><a class="social-icon" href="https://github.com/MoLiYue" target="_blank" title="Github"><i class="fab fa-github" style="color: #24292e;"></i></a><a class="social-icon" href="/moliyue018@gmail.com" target="_blank" title="Email"><i class="fas fa-envelope" style="color: #4a7dbe;"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>Announcement</span></div><div class="announcement_content">This is my Blog</div></div><div class="sticky_layout"><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>Recent Posts</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/2026/12/12/desktop-terminal-shortcuts/" title="Hyprland、Kitty、tmux 和 Neovim 快捷键速查"><img src="https://lychee.moliyue.xyz/uploads/original/a5/7d/7758cb8ed589b500997371324865.JPG" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="Hyprland、Kitty、tmux 和 Neovim 快捷键速查"/></a><div class="content"><a class="title" href="/2026/12/12/desktop-terminal-shortcuts/" title="Hyprland、Kitty、tmux 和 Neovim 快捷键速查">Hyprland、Kitty、tmux 和 Neovim 快捷键速查</a><time datetime="2026-12-12T23:53:38.000Z" title="Updated 2026-12-13 07:53:38">2026-12-13</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/11/23/Steam-Frame-VRChat%E5%85%A5%E9%97%A8%E4%BD%BF%E7%94%A8%E5%BC%95%E5%AF%BC/" title="Steam Frame VRChat入门使用引导"><img src="https://lychee.moliyue.xyz/uploads/original/a5/7d/7758cb8ed589b500997371324865.JPG" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="Steam Frame VRChat入门使用引导"/></a><div class="content"><a class="title" href="/2026/11/23/Steam-Frame-VRChat%E5%85%A5%E9%97%A8%E4%BD%BF%E7%94%A8%E5%BC%95%E5%AF%BC/" title="Steam Frame VRChat入门使用引导">Steam Frame VRChat入门使用引导</a><time datetime="2026-11-23T08:22:29.000Z" title="Updated 2026-11-23 16:22:29">2026-11-23</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/10/17/Learn-Go-Language/" title="Learn Go Language"><img src="https://lychee.moliyue.xyz/uploads/original/a5/7d/7758cb8ed589b500997371324865.JPG" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="Learn Go Language"/></a><div class="content"><a class="title" href="/2026/10/17/Learn-Go-Language/" title="Learn Go Language">Learn Go Language</a><time datetime="2026-11-23T08:14:22.000Z" title="Updated 2026-11-23 16:14:22">2026-11-23</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/10/17/Learning-Everyday/" title="Learning Everyday"><img src="https://lychee.moliyue.xyz/uploads/original/a5/7d/7758cb8ed589b500997371324865.JPG" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="Learning Everyday"/></a><div class="content"><a class="title" href="/2026/10/17/Learning-Everyday/" title="Learning Everyday">Learning Everyday</a><time datetime="2026-11-23T08:14:22.000Z" title="Updated 2026-11-23 16:14:22">2026-11-23</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/11/16/My-English-Words-Lesson-1/" title="My English Words Lesson 1"><img src="https://lychee.moliyue.xyz/uploads/original/a5/7d/7758cb8ed589b500997371324865.JPG" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="My English Words Lesson 1"/></a><div class="content"><a class="title" href="/2026/11/16/My-English-Words-Lesson-1/" title="My English Words Lesson 1">My English Words Lesson 1</a><time datetime="2026-11-23T08:14:22.000Z" title="Updated 2026-11-23 16:14:22">2026-11-23</time></div></div></div></div></div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;2020 - 2026 By Mo Lin</span></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="Reading Mode"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="Toggle Between Light and Dark Mode"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="Toggle Between Single-column and Double-column"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="Settings"><i class="fas fa-cog fa-spin"></i></button><button id="go-up" type="button" title="Back to Top"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js"></script><script src="/js/main.js"></script><div class="js-pjax"></div><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc/dist/activate-power-mode.min.js"></script><script>POWERMODE.colorful = true;
-POWERMODE.shake = true;
-POWERMODE.mobile = false;
-document.body.addEventListener('input', POWERMODE);
-</script><script id="click-heart" src="https://cdn.jsdelivr.net/npm/butterfly-extsrc/dist/click-heart.min.js" async="async" mobile="false"></script></div><script src="/live2dw/lib/L2Dwidget.min.js?094cbace49a39548bed64abff5988b05"></script><script>L2Dwidget.init({"log":false,"pluginJsPath":"lib/","pluginModelPath":"assets/","pluginRootPath":"live2dw/","tagMode":false});</script></body></html>
+<p>先在 SteamOS 上运行一次游戏 → 进设置或开始游戏 → 让它生成存档目录 → 退出游戏 → 用 Windows 存档覆盖对应目录
+如果你找不到具体 ID，可以把这条命令输出贴出来：</p>
+<p>find ~/.local/share/Steam/steamapps/compatdata -maxdepth 6 -type d | grep -Ei “Koei|Dynasty|Documents”</p></article></div><hr class="my-8 border-dashed"><div id="post-fab" class="post-fab" data-pagefind-ignore><button type="button" class="post-fab-btn" aria-label="返回顶部"><span class="post-fab-progress" aria-hidden="true"></span><svg width="24" height="24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="post-fab-icon-top size-6" viewBox="0 0 24 24" aria-hidden="true"><path stroke="none" d="M0 0h24v24H0z" /><path d="M12 5v14M16 9l-4-4M8 9l4-4" /></svg></button></div><script type="module">var e;function t(){e?.(),e=void 0;let t=document.documentElement,n=document.getElementById(`post-fab`),r=n?.querySelector(`button`),i=n?.querySelector(`.post-fab-progress`),a=document.getElementById(`toc-popover`),o=document.querySelector(`.toc-side > nav`);if(!n||!r||!i)return;let s=()=>{t.scrollTop=0,document.body.scrollTop=0},c=r.hasAttribute(`data-has-toc`),l=()=>{c||s()},u=()=>{a?.hidePopover&&a.matches(`:popover-open`)&&a.hidePopover()},d=e=>{let t=e.target;t.closest(`.toc-popover [data-back-to-top]`)?(s(),u()):t.closest(`.toc-popover a`)&&u()},f=e=>{let t=a?.querySelector(`nav > ol`);if(e.newState!==`open`||!t)return;let n=t.querySelector(`[aria-current]`);n&&t.scrollHeight>t.clientHeight&&(t.scrollTop=n.offsetTop-t.clientHeight/2)},p=null,m=0;function h(){m=0,n.toggleAttribute(`data-side-toc-hidden`,o?.offsetWidth===0),n.offsetWidth===0&&u();let e=t.scrollHeight-t.clientHeight,r=e>0?t.scrollTop/e:0;i.style.setProperty(`--progress`,`${r*100}%`);let a=c||r>.3;a!==p&&(n.toggleAttribute(`data-visible`,a),p=a)}let g=()=>{m||=requestAnimationFrame(h)};r.addEventListener(`click`,l),document.addEventListener(`click`,d),a?.addEventListener(`toggle`,f),addEventListener(`scroll`,g,{passive:!0}),addEventListener(`resize`,g),h(),e=()=>{r.removeEventListener(`click`,l),document.removeEventListener(`click`,d),a?.removeEventListener(`toggle`,f),removeEventListener(`scroll`,g),removeEventListener(`resize`,g),cancelAnimationFrame(m)}}document.addEventListener(`astro:page-load`,t),document.addEventListener(`astro:before-swap`,()=>e?.());</script><div class="sm:my-8 sm:flex sm:items-start sm:justify-between sm:gap-8"><div class="mt-4 mb-8 flex items-start justify-between gap-4 sm:my-0"><ul class="flex flex-wrap gap-4"></ul></div><div class="flex flex-none flex-col items-center justify-center gap-1 sm:items-end"><span class="italic">分享</span><div class="text-center"><a href="https://x.com/intent/post?url=https%3A%2F%2Fmoliyue.xyz%2F2026%2F04%2F27%2FSteamOS%25E7%258E%25A9%25E7%259C%259F%25E4%25B8%2589%25E5%259B%25BD%25E6%2597%25A0%25E5%258F%258C5%2F" title="分享到 X" target="_blank" rel="noopener noreferrer" class="group inline-flex items-center gap-1 hover:text-accent scale-90 p-2 hover:rotate-6 sm:p-1"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="inline-block size-6 scale-125 fill-transparent stroke-current stroke-2 opacity-90 group-hover:fill-transparent sm:scale-110" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" /><path d="m4 4 11.733 16H20L8.267 4zM4 20l6.768-6.768m2.46-2.46L20 4" /></svg><span class="sr-only">分享到 X</span></a><a href="https://t.me/share/url?url=https%3A%2F%2Fmoliyue.xyz%2F2026%2F04%2F27%2FSteamOS%25E7%258E%25A9%25E7%259C%259F%25E4%25B8%2589%25E5%259B%25BD%25E6%2597%25A0%25E5%258F%258C5%2F" title="分享到 Telegram" target="_blank" rel="noopener noreferrer" class="group inline-flex items-center gap-1 hover:text-accent scale-90 p-2 hover:rotate-6 sm:p-1"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="inline-block size-6 scale-125 fill-transparent stroke-current stroke-2 opacity-90 group-hover:fill-transparent sm:scale-110" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" /><path d="m15 10-4 4 6 6 4-16-18 7 4 2 2 6 3-4" /></svg><span class="sr-only">分享到 Telegram</span></a><a href="mailto:?body=https%3A%2F%2Fmoliyue.xyz%2F2026%2F04%2F27%2FSteamOS%25E7%258E%25A9%25E7%259C%259F%25E4%25B8%2589%25E5%259B%25BD%25E6%2597%25A0%25E5%258F%258C5%2F" title="用邮件分享" target="_blank" rel="noopener noreferrer" class="group inline-flex items-center gap-1 hover:text-accent scale-90 p-2 hover:rotate-6 sm:p-1"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="inline-block size-6 scale-125 fill-transparent stroke-current stroke-2 opacity-90 group-hover:fill-transparent sm:scale-110" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" /><path d="M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /><path d="m3 7 9 6 9-6" /></svg><span class="sr-only">用邮件分享</span></a></div></div></div><div data-pagefind-ignore></div><hr class="my-8 border-dashed"><div data-pagefind-ignore class="my-8 grid grid-cols-1 gap-6 sm:grid-cols-2"><a href="/2026/02/09/Openwrt和WoL那些事/" class="flex w-full gap-1 hover:opacity-75"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="inline-block flex-none rtl:rotate-180" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" /><path d="M5 12h14M5 12l6 6M5 12l6-6" /></svg><div><span>上一篇</span><div class="post-link text-sm">Openwrt和WoL那些事</div></div></a><a href="/2026/04/29/ECMP路由/" class="flex w-full justify-end gap-1 text-end hover:opacity-75 sm:col-start-2"><div><span>下一篇</span><div class="post-link text-sm">ECMP路由</div></div><svg width="24" height="24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="inline-block flex-none rtl:rotate-180" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" /><path d="M5 12h14M13 18l6-6M13 6l6 6" /></svg></a></div></main><footer class="app-layout mt-auto"><div class="border-border flex flex-col items-center justify-between border-t py-6 sm:flex-row-reverse sm:py-4"><div class="flex flex-wrap items-center gap-1"><a href="https://github.com/MoLiYue" title="GitHub" class="group inline-flex items-center gap-1 hover:text-accent p-2 hover:rotate-6 sm:p-1"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="inline-block size-6 scale-125 fill-transparent stroke-current stroke-2 opacity-90 group-hover:fill-transparent sm:scale-110" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" /><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21" /></svg><span class="sr-only">GitHub</span></a><a href="mailto:moliyue018@gmail.com" title="邮件" class="group inline-flex items-center gap-1 hover:text-accent p-2 hover:rotate-6 sm:p-1"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="inline-block size-6 scale-125 fill-transparent stroke-current stroke-2 opacity-90 group-hover:fill-transparent sm:scale-110" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" /><path d="M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /><path d="m3 7 9 6 9-6" /></svg><span class="sr-only">邮件</span></a></div><div class="my-2 flex flex-col items-center whitespace-nowrap sm:flex-row"><span>Copyright &#169; 2026</span><span class="hidden sm:inline">&nbsp;|&nbsp;</span><span>Mo Lin</span></div></div></footer><script type="module">var e=`theme`,t=`light`,n=`dark`;function r(){return localStorage.getItem(e)||(window.matchMedia(`(prefers-color-scheme: dark)`).matches?n:t)}var i=window.__theme?.value??r();function a(){localStorage.setItem(e,i),o()}function o(){let e=document.firstElementChild;e?.setAttribute(`data-theme`,i),e?.classList.toggle(`dark`,i===n),document.querySelector(`#theme-btn`)?.setAttribute(`aria-label`,i);let t=window.getComputedStyle(document.body).backgroundColor;document.querySelector(`meta[name='theme-color']`)?.setAttribute(`content`,t)}function s(){o(),document.querySelector(`#theme-btn`)?.addEventListener(`click`,()=>{i=i===t?n:t,a()})}s(),document.addEventListener(`astro:after-swap`,s),document.addEventListener(`astro:before-swap`,e=>{let t=document.querySelector(`meta[name='theme-color']`)?.getAttribute(`content`);t&&e.newDocument.querySelector(`meta[name='theme-color']`)?.setAttribute(`content`,t)}),window.matchMedia(`(prefers-color-scheme: dark)`).addEventListener(`change`,({matches:e})=>{i=e?n:t,a()});</script></body></html><script data-astro-rerun>
+  function createProgressBar() {
+    const progressContainer = document.createElement("div");
+    progressContainer.className =
+      "progress-container fixed top-0 z-10 h-1 w-full bg-background";
+
+    const progressBar = document.createElement("div");
+    progressBar.className = "progress-bar h-1 w-0 bg-accent";
+    progressBar.id = "myBar";
+
+    progressContainer.appendChild(progressBar);
+    document.body.appendChild(progressContainer);
+  }
+  createProgressBar();
+
+  function updateScrollProgress() {
+    document.addEventListener("scroll", () => {
+      const winScroll =
+        document.body.scrollTop || document.documentElement.scrollTop;
+      const height =
+        document.documentElement.scrollHeight -
+        document.documentElement.clientHeight;
+      const scrolled = (winScroll / height) * 100;
+      if (document) {
+        const myBar = document.getElementById("myBar");
+        if (myBar) {
+          myBar.style.width = scrolled + "%";
+        }
+      }
+    });
+  }
+  updateScrollProgress();
+
+  function addHeadingLinks() {
+    const headings = Array.from(
+      document.querySelectorAll("#article :is(h2, h3, h4, h5, h6)")
+    );
+    for (const heading of headings) {
+      heading.classList.add("group");
+      const link = document.createElement("a");
+      link.className =
+        "heading-link ms-2 no-underline opacity-75 md:opacity-0 md:group-hover:opacity-100 md:focus:opacity-100";
+      link.href = "#" + heading.id;
+
+      const span = document.createElement("span");
+      span.ariaHidden = "true";
+      span.innerText = "#";
+      link.appendChild(span);
+      heading.appendChild(link);
+    }
+  }
+  addHeadingLinks();
+
+  function attachCopyButtons() {
+    const copyButtonLabel = "Copy";
+    const codeBlocks = Array.from(document.querySelectorAll("pre"));
+
+    for (const codeBlock of codeBlocks) {
+      const wrapper = document.createElement("div");
+      wrapper.style.position = "relative";
+
+      const computedStyle = getComputedStyle(codeBlock);
+      const hasFileNameOffset =
+        computedStyle.getPropertyValue("--file-name-offset").trim() !== "";
+
+      const topClass = hasFileNameOffset
+        ? "top-(--file-name-offset)"
+        : "-top-3";
+
+      const copyButton = document.createElement("button");
+      copyButton.className = `copy-code absolute end-3 ${topClass} rounded bg-muted border border-muted px-2 py-1 text-xs leading-4 text-foreground font-medium`;
+      copyButton.innerHTML = copyButtonLabel;
+      codeBlock.setAttribute("tabindex", "0");
+      codeBlock.appendChild(copyButton);
+
+      codeBlock?.parentNode?.insertBefore(wrapper, codeBlock);
+      wrapper.appendChild(codeBlock);
+
+      copyButton.addEventListener("click", async () => {
+        await copyCode(codeBlock, copyButton);
+      });
+    }
+
+    async function copyCode(block, button) {
+      const code = block.querySelector("code");
+      const text = code?.innerText;
+
+      await navigator.clipboard.writeText(text ?? "");
+
+      button.innerText = "Copied";
+
+      setTimeout(() => {
+        button.innerText = copyButtonLabel;
+      }, 700);
+    }
+  }
+  attachCopyButtons();
+
+  /** Accessible image lightbox for article images. */
+  function initLightbox() {
+    const article = document.getElementById("article");
+    if (!article) return;
+
+    const prefersReducedMotion = () =>
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    let overlay = null;
+    let lastFocused = null;
+    let removeDragListeners = null;
+
+    // Defer attribute mutations so they don't push the LCP timestamp.
+    // Event listeners below use delegation and don't need the attributes to exist yet.
+    requestAnimationFrame(() => {
+      const images = Array.from(article.querySelectorAll("img"));
+      for (const image of images) {
+        if (image.closest("a")) continue;
+        image.setAttribute("role", "button");
+        image.setAttribute("tabindex", "0");
+        image.setAttribute("aria-haspopup", "dialog");
+        image.setAttribute(
+          "aria-label",
+          image.alt ? `Zoom image: ${image.alt}` : "Zoom image"
+        );
+      }
+    });
+
+    function open(src, alt, trigger) {
+      if (overlay) return;
+      lastFocused = trigger ?? document.activeElement;
+
+      overlay = document.createElement("div");
+      overlay.setAttribute("role", "dialog");
+      overlay.setAttribute("aria-modal", "true");
+      overlay.setAttribute(
+        "aria-label",
+        alt ? `Image preview: ${alt}` : "Image preview"
+      );
+      overlay.className =
+        "fixed inset-0 z-50 flex cursor-zoom-out items-center justify-center bg-black/70 backdrop-blur-sm opacity-0 transition-opacity duration-200 motion-reduce:transition-none";
+
+      const closeButton = document.createElement("button");
+      closeButton.type = "button";
+      closeButton.setAttribute("aria-label", "Close image preview");
+      closeButton.className =
+        "absolute end-4 top-4 z-1 flex size-11 items-center justify-center rounded bg-black/50 text-3xl leading-none text-white";
+      closeButton.innerHTML = "&#10005;";
+      closeButton.addEventListener("click", close);
+
+      const image = document.createElement("img");
+      image.src = src;
+      image.alt = "";
+      image.className =
+        "max-h-[90dvh] max-w-[90dvw] cursor-default object-contain transition-transform duration-100 ease-out motion-reduce:transition-none data-[zoom=drag]:cursor-grabbing data-[zoom=drag]:transition-none data-[zoom=in]:cursor-grab";
+
+      overlay.append(closeButton, image);
+      overlay.addEventListener("click", e => {
+        if (e.target === overlay && currentScale <= 1) close();
+      });
+
+      let currentScale = 1;
+      let translateX = 0;
+      let translateY = 0;
+      let initialDist = 0;
+      let initialScale = 1;
+      let panStartX = 0;
+      let panStartY = 0;
+      let panStartTranslateX = 0;
+      let panStartTranslateY = 0;
+      let lastTapTime = 0;
+
+      function applyTransform() {
+        image.style.transform = `scale(${currentScale}) translate(${translateX}px, ${translateY}px)`;
+        // A backdrop click only closes at fit size, so drop the zoom-out cursor while zoomed.
+        overlay?.classList.toggle("cursor-zoom-out", currentScale <= 1);
+      }
+
+      function resetTransform() {
+        currentScale = 1;
+        translateX = 0;
+        translateY = 0;
+        image.style.transform = "";
+        image.removeAttribute("data-zoom");
+        overlay?.classList.add("cursor-zoom-out");
+      }
+
+      // Keep the zoomed image from being panned past its edges.
+      function clampTranslate() {
+        if (!overlay) return;
+        const maxX = Math.max(
+          0,
+          (image.clientWidth - overlay.clientWidth / currentScale) / 2
+        );
+        const maxY = Math.max(
+          0,
+          (image.clientHeight - overlay.clientHeight / currentScale) / 2
+        );
+        translateX = Math.min(maxX, Math.max(-maxX, translateX));
+        translateY = Math.min(maxY, Math.max(-maxY, translateY));
+      }
+
+      overlay.addEventListener(
+        "touchstart",
+        e => {
+          const t = e.touches;
+          if (t.length === 2) {
+            image.setAttribute("data-zoom", "drag");
+            initialDist = Math.hypot(
+              t[1].clientX - t[0].clientX,
+              t[1].clientY - t[0].clientY
+            );
+            initialScale = currentScale;
+          } else if (t.length === 1) {
+            const now = Date.now();
+            if (now - lastTapTime < 300) {
+              e.preventDefault();
+              if (currentScale > 1) {
+                resetTransform();
+              } else {
+                currentScale = 2;
+                translateX = 0;
+                translateY = 0;
+                applyTransform();
+                image.setAttribute("data-zoom", "in");
+              }
+              lastTapTime = 0;
+              panStartX = t[0].clientX;
+              panStartY = t[0].clientY;
+              panStartTranslateX = translateX;
+              panStartTranslateY = translateY;
+            } else {
+              lastTapTime = now;
+              if (currentScale > 1) {
+                image.setAttribute("data-zoom", "drag");
+                panStartX = t[0].clientX;
+                panStartY = t[0].clientY;
+                panStartTranslateX = translateX;
+                panStartTranslateY = translateY;
+              }
+            }
+          }
+        },
+        { passive: false }
+      );
+
+      overlay.addEventListener(
+        "touchmove",
+        e => {
+          const t = e.touches;
+          if (t.length === 2) {
+            e.preventDefault();
+            const dist = Math.hypot(
+              t[1].clientX - t[0].clientX,
+              t[1].clientY - t[0].clientY
+            );
+            const oldScale = currentScale;
+            currentScale = Math.min(
+              4,
+              Math.max(1, initialScale * (dist / initialDist))
+            );
+
+            // Zoom to the geometric center of the two fingers
+            const midX = (t[0].clientX + t[1].clientX) / 2;
+            const midY = (t[0].clientY + t[1].clientY) / 2;
+            const ox = overlay.clientWidth / 2;
+            const oy = overlay.clientHeight / 2;
+            translateX =
+              (midX - ox) * (1 / currentScale - 1 / oldScale) + translateX;
+            translateY =
+              (midY - oy) * (1 / currentScale - 1 / oldScale) + translateY;
+            clampTranslate();
+            applyTransform();
+          } else if (t.length === 1) {
+            if (currentScale > 1) {
+              e.preventDefault();
+              image.setAttribute("data-zoom", "drag");
+              translateX =
+                panStartTranslateX + (t[0].clientX - panStartX) / currentScale;
+              translateY =
+                panStartTranslateY + (t[0].clientY - panStartY) / currentScale;
+              clampTranslate();
+              applyTransform();
+            } else {
+              e.preventDefault();
+            }
+          }
+        },
+        { passive: false }
+      );
+
+      overlay.addEventListener("touchend", e => {
+        if (e.touches.length === 0) {
+          if (currentScale > 1) {
+            image.setAttribute("data-zoom", "in");
+          } else {
+            image.removeAttribute("data-zoom");
+          }
+          if (currentScale <= 1.05) resetTransform();
+        }
+      });
+
+      overlay.addEventListener("touchcancel", e => {
+        if (e.touches.length === 0) {
+          if (currentScale > 1) {
+            image.setAttribute("data-zoom", "in");
+          } else {
+            image.removeAttribute("data-zoom");
+          }
+          if (currentScale <= 1.05) resetTransform();
+        }
+      });
+
+      overlay.addEventListener(
+        "wheel",
+        e => {
+          e.preventDefault();
+          const oldScale = currentScale;
+          const delta = -e.deltaY * 0.001;
+          currentScale = Math.min(4, Math.max(1, currentScale * (1 + delta)));
+
+          if (currentScale <= 1.05) {
+            resetTransform();
+          } else {
+            image.setAttribute("data-zoom", "in");
+            // Zoom to cursor: adjust translate so the point under cursor stays fixed
+            const ox = overlay.clientWidth / 2;
+            const oy = overlay.clientHeight / 2;
+            translateX =
+              (e.clientX - ox) * (1 / currentScale - 1 / oldScale) + translateX;
+            translateY =
+              (e.clientY - oy) * (1 / currentScale - 1 / oldScale) + translateY;
+            clampTranslate();
+            applyTransform();
+          }
+        },
+        { passive: false }
+      );
+
+      let isMouseDown = false;
+      let mouseStartX = 0;
+      let mouseStartY = 0;
+
+      overlay.addEventListener("mousedown", e => {
+        if (e.button !== 0 || currentScale <= 1) return;
+        if (e.target.closest("button")) return;
+        isMouseDown = true;
+        mouseStartX = e.clientX;
+        mouseStartY = e.clientY;
+        panStartTranslateX = translateX;
+        panStartTranslateY = translateY;
+        image.setAttribute("data-zoom", "drag");
+        e.preventDefault();
+      });
+
+      function onMouseMove(e) {
+        if (!isMouseDown || !overlay) return;
+        translateX =
+          panStartTranslateX + (e.clientX - mouseStartX) / currentScale;
+        translateY =
+          panStartTranslateY + (e.clientY - mouseStartY) / currentScale;
+        clampTranslate();
+        applyTransform();
+      }
+
+      function onMouseUp() {
+        if (!isMouseDown) return;
+        isMouseDown = false;
+        if (currentScale > 1) {
+          image.setAttribute("data-zoom", "in");
+        } else {
+          image.removeAttribute("data-zoom");
+        }
+      }
+
+      document.addEventListener("mousemove", onMouseMove);
+      document.addEventListener("mouseup", onMouseUp);
+      removeDragListeners = () => {
+        document.removeEventListener("mousemove", onMouseMove);
+        document.removeEventListener("mouseup", onMouseUp);
+      };
+
+      document.body.appendChild(overlay);
+      document.documentElement.style.overflow = "hidden";
+      document.addEventListener("keydown", onKeyDown);
+      window.__closeLightbox = close;
+
+      requestAnimationFrame(() => overlay?.classList.add("opacity-100"));
+      closeButton.focus();
+    }
+
+    function close() {
+      if (!overlay) return;
+      const el = overlay;
+      overlay = null;
+      el.classList.add("pointer-events-none");
+      window.__closeLightbox = null;
+
+      document.removeEventListener("keydown", onKeyDown);
+      removeDragListeners?.();
+      removeDragListeners = null;
+      document.documentElement.style.overflow = "";
+      lastFocused?.focus();
+      lastFocused = null;
+
+      if (prefersReducedMotion()) {
+        el.remove();
+        return;
+      }
+      const remove = () => el.remove();
+      el.addEventListener("transitionend", remove, { once: true });
+      setTimeout(remove, 250); // fallback in case transitionend never fires
+      el.classList.remove("opacity-100");
+    }
+
+    function onKeyDown(e) {
+      if (e.key === "Escape") {
+        close();
+      } else if (e.key === "Tab") {
+        trapFocus(e);
+      }
+    }
+
+    // Keep keyboard focus inside the open dialog.
+    function trapFocus(e) {
+      if (!overlay) return;
+      const focusables = overlay.querySelectorAll(
+        'a[href], button, [tabindex]:not([tabindex="-1"])'
+      );
+      if (focusables.length === 0) return;
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    }
+
+    function triggerFromEvent(e) {
+      const image = e.target.closest("img");
+      if (!image || !article.contains(image) || image.closest("a")) return null;
+      return image;
+    }
+
+    function activate(image) {
+      open(image.currentSrc || image.src, image.alt, image);
+    }
+
+    article.addEventListener("click", e => {
+      const image = triggerFromEvent(e);
+      if (!image) return;
+      e.preventDefault();
+      activate(image);
+    });
+
+    article.addEventListener("keydown", e => {
+      if (e.key !== "Enter" && e.key !== " " && e.key !== "Spacebar") return;
+      const image = triggerFromEvent(e);
+      if (!image) return;
+      e.preventDefault();
+      activate(image);
+    });
+  }
+  initLightbox();
+
+  if (!window.__lightboxSwapBound) {
+    window.__lightboxSwapBound = true;
+    document.addEventListener("astro:before-swap", () =>
+      window.__closeLightbox?.()
+    );
+  }
+
+  document.addEventListener("astro:after-swap", () =>
+    window.scrollTo({ left: 0, top: 0, behavior: "instant" })
+  );
+</script>
